@@ -262,9 +262,9 @@ Requirements:
                         "student": student,
                         "institution": institution,
                         "graph_input": graph_input,
-                    }
-                except Exception as e:
-                    st.error(f"Generation failed: {e}") 
+                    } 
+        except Exception as e:
+        st.error(f"Generation failed: {e}") 
 
 if "assignment_answer" in st.session_state:
     answer = st.session_state["assignment_answer"]
