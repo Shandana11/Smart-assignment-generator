@@ -240,31 +240,31 @@ Requirements:
 - Output only the assignment content, not commentary about these instructions.
 """
             with st.spinner("Grok is preparing the assignment..."):
-                try:
-                   client = OpenAI(
-                    api_key=api_key,
-                    base_url="https://api.groq.com/openai/v1",
-                    timeout=30,
-                )
-                response = client.chat.completions.create(
-                    model="openai/gpt-oss-120b",
-                    messages=[
-                        {"role": "system", "content": "You are a careful academic writing assistant."},
-                        {"role": "user", "content": prompt},
-                    ],
-                    max_tokens=12000,
-                )
-                answer = response.choices[0].message.content.strip()
-                st.session_state["assignment_answer"] = answer
-                st.session_state["assignment_meta"] = {
-                    "subject": subject,
-                    "topic": topic,
-                    "student": student,
-                    "institution": institution,
-                    "graph_input": graph_input,
-                }
+               try:
+                    client = OpenAI(
+                        api_key=api_key,
+                        base_url="https://api.groq.com/openai/v1",
+                        timeout=30,
+                    )
+                    response = client.chat.completions.create(
+                        model="openai/gpt-oss-120b",
+                        messages=[
+                            {"role": "system", "content": "You are a careful academic writing assistant."},
+                            {"role": "user", "content": prompt},
+                        ],
+                        max_tokens=12000,
+                    )
+                    answer = response.choices[0].message.content.strip()
+                    st.session_state["assignment_answer"] = answer
+                    st.session_state["assignment_meta"] = {
+                        "subject": subject,
+                        "topic": topic,
+                        "student": student,
+                        "institution": institution,
+                        "graph_input": graph_input,
+                    }
                 except Exception as e:
-                    st.error(f"Generation failed: {e}")
+                    st.error(f"Generation failed: {e}") 
 
 if "assignment_answer" in st.session_state:
     answer = st.session_state["assignment_answer"]
