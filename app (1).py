@@ -204,7 +204,7 @@ if submitted:
         st.error("Please enter both the subject name and assignment question.")
     else:
         try:
-            api_key = st.secrets.get("XAI_API_KEY", "")
+            api_key = st.secrets.get("GROQ_API_KEY", "")
         except Exception:
             api_key = ""
         if not api_key:
@@ -241,16 +241,20 @@ Requirements:
 """
             with st.spinner("Grok is preparing the assignment..."):
                 try:
-                    client = OpenAI(api_key=api_key, base_url="https://api.x.ai/v1", timeout=300)
-                    response = client.responses.create(
-                        model="grok-4.6",
-                        input=[
-                            {"role": "system", "content": "You are a careful academic writing assistant. Help students understand topics and produce well-organized study drafts."},
-                            {"role": "user", "content": prompt}
-                        ],
-                        max_output_tokens=12000
-                    )
-                    answer = response.output_text.strip()
+                   client = OpenAI(
+                 api_key=api_key,
+                 base_url="https://api.groq.com/openai/v1",
+                 timeout=30,
+             )
+             response = client.chat.completions.create(
+                 model="openai/gpt-oss-120b",
+                 messages=[
+                     {"role": "system", "content": "You are a careful academic writing assistant."},
+                     {"role": "user", "content": prompt},
+                 ],
+                 max_tokens=12000,
+             )
+             answer = response.choices[0].message.content.strip() 
                     st.session_state["assignment_answer"] = answer
                     st.session_state["assignment_meta"] = {
                         "subject": subject, "topic": topic, "student": student, "institution": institution,
